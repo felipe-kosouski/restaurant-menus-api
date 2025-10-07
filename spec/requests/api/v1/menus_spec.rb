@@ -15,6 +15,26 @@ RSpec.describe "Api::V1::Menus", type: :request do
     it "returns status code 200" do
       expect(response).to have_http_status(200)
     end
+
+    context 'when there are menu items' do
+      let!(:menu_with_items) { create(:menu) }
+      let!(:menu_items) { create_list(:menu_item, 5, menu: menu_with_items) }
+
+      before { get '/api/v1/menus' }
+
+      it 'includes menu items in the response' do
+        menu = json_response.find { |m| m['id'] == menu_with_items.id }
+        expect(menu).not_to be_nil
+        expect(menu['menu_items'].size).to eq(5)
+      end
+
+      it 'returns menu item details' do
+        menu = json_response.find { |m| m['id'] == menu_with_items.id }
+        item = menu['menu_items'].first
+        expect(item).to have_key('name')
+        expect(item).to have_key('price')
+      end
+    end
   end
 
   describe "GET /api/v1/menus/:id" do
@@ -28,6 +48,24 @@ RSpec.describe "Api::V1::Menus", type: :request do
 
       it "returns status code 200" do
         expect(response).to have_http_status(200)
+      end
+
+      context 'when the menu has items' do
+        let!(:menu_with_items) { create(:menu) }
+        let!(:menu_items) { create_list(:menu_item, 3, menu: menu_with_items) }
+        let(:menu_id) { menu_with_items.id }
+
+        before { get "/api/v1/menus/#{menu_id}" }
+
+        it 'includes menu items in the response' do
+          expect(json_response['menu_items'].size).to eq(3)
+        end
+
+        it 'returns menu item details' do
+          item = json_response['menu_items'].first
+          expect(item).to have_key('name')
+          expect(item).to have_key('price')
+        end
       end
     end
 
