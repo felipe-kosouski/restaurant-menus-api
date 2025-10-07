@@ -3,6 +3,7 @@ class Api::V1::MenuItemsController < ApplicationController
   before_action :set_menu_item, only: [ :show, :update, :destroy ]
   def index
     @menu_items = @menu.menu_items
+    render json: @menu_items
   end
 
   def show
