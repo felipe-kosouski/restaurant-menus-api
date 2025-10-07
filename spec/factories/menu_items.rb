@@ -1,7 +1,7 @@
 FactoryBot.define do
   factory :menu_item do
-    name { "MyString" }
-    price { "9.99" }
-    menu { nil }
+    name { Faker::Food.dish }
+    price { Faker::Commerce.price(range: 5.0..50.0) }
+    menu
   end
 end

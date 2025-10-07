@@ -1,5 +1,5 @@
 FactoryBot.define do
   factory :menu do
-    name { "MyString" }
+    name { Faker::Food.ethnic_category }
   end
 end
