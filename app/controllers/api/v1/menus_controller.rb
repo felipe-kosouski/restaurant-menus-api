@@ -1,8 +1,9 @@
 class Api::V1::MenusController < ApplicationController
+  before_action :set_restaurant
   before_action :set_menu, only: [ :show, :update, :destroy ]
 
   def index
-    @menus = Menu.all
+    @menus = @restaurant.menus
     render json: @menus, include: :menu_items
   end
 
@@ -11,7 +12,7 @@ class Api::V1::MenusController < ApplicationController
   end
 
   def create
-    @menu = Menu.new(menu_params)
+    @menu = @restaurant.menus.new(menu_params)
     if @menu.save
       render json: @menu, status: :created
     else
@@ -33,8 +34,12 @@ class Api::V1::MenusController < ApplicationController
 
   private
 
+  def set_restaurant
+    @restaurant = Restaurant.find(params[:restaurant_id])
+  end
+
   def set_menu
-    @menu = Menu.find(params[:id])
+    @menu = @restaurant.menus.find(params[:id])
   end
 
   def menu_params

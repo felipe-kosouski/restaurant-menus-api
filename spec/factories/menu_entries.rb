@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :menu_entry do
-    menu { nil }
-    menu_item { nil }
+    menu
+    menu_item
   end
 end
