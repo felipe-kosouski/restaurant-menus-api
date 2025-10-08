@@ -8,6 +8,7 @@ RSpec.describe MenuItem, type: :model do
   end
 
   describe 'associations' do
-    it { should belong_to(:menu) }
+    it { should have_many(:menu_entries).dependent(:destroy) }
+    it { should have_many(:menus).through(:menu_entries) }
   end
 end

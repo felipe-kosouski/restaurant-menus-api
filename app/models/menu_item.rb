@@ -1,5 +1,6 @@
 class MenuItem < ApplicationRecord
-  belongs_to :menu
+  has_many :menu_entries, dependent: :destroy
+  has_many :menus, through: :menu_entries
 
   validates :name, presence: true
   validates :price, presence: true, numericality: { greater_than: 0 }
