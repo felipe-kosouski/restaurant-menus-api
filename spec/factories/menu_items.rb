@@ -1,5 +1,5 @@
 FactoryBot.define do
   factory :menu_item do
-    name { Faker::Food.dish }
+    sequence(:name) { |n| "Menu Item #{n}" }
   end
 end
