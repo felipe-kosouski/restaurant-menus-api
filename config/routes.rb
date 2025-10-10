@@ -5,6 +5,14 @@ Rails.application.routes.draw do
       resources :restaurants do
         resources :menus, shallow: true
       end
+
+      resources :menus, only: [] do
+        resources :menu_items, only: [ :index, :create ], controller: "menu_items"
+      end
+
+      resources :menu_entries, only: [ :update, :destroy ], controller: "menu_items"
+
+      resources :menu_items, only: [ :index, :show, :create, :update ]
     end
   end
 end
