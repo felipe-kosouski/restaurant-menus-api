@@ -142,5 +142,9 @@ RSpec.describe "Api::V1::Menus", type: :request do
     it "returns status code 204" do
       expect(response).to have_http_status(204)
     end
+
+    it 'deletes the menu' do
+      expect(Menu.exists?(id: menu_id)).to be_falsey
+    end
   end
 end
