@@ -43,8 +43,8 @@ RSpec.describe "Api::V1::Menus", type: :request do
     end
   end
 
-  describe "GET /api/v1/restaurants/:restaurant_id/menus/:id" do
-    before { get "/api/v1/restaurants/#{restaurant_id}/menus/#{menu_id}" }
+  describe "GET /api/v1/menus/:id" do
+    before { get "/api/v1/menus/#{menu_id}" }
 
     context "when the record exists" do
       it "returns the menu" do
@@ -65,7 +65,7 @@ RSpec.describe "Api::V1::Menus", type: :request do
         end
         let(:menu_id) { menu_with_items.id }
 
-        before { get "/api/v1/restaurants/#{restaurant_id}/menus/#{menu_id}" }
+        before { get "/api/v1/menus/#{menu_id}" }
 
         it 'includes menu entries in the response' do
           expect(json_response['menu_entries'].size).to eq(3)
@@ -120,11 +120,11 @@ RSpec.describe "Api::V1::Menus", type: :request do
     end
   end
 
-  describe "PUT /api/v1/restaurants/:restaurant_id/menus/:id" do
+  describe "PUT /api/v1/menus/:id" do
     let(:valid_attributes) { { menu: { name: 'Updated Menu' } } }
 
     context "when the record exists" do
-      before { put "/api/v1/restaurants/#{restaurant_id}/menus/#{menu_id}", params: valid_attributes }
+      before { put "/api/v1/menus/#{menu_id}", params: valid_attributes }
 
       it "updates the record" do
         expect(json_response['name']).to eq('Updated Menu')
@@ -136,8 +136,8 @@ RSpec.describe "Api::V1::Menus", type: :request do
     end
   end
 
-  describe "DELETE /api/v1/restaurants/:restaurant_id/menus/:id" do
-    before { delete "/api/v1/restaurants/#{restaurant_id}/menus/#{menu_id}" }
+  describe "DELETE /api/v1/menus/:id" do
+    before { delete "/api/v1/menus/#{menu_id}" }
 
     it "returns status code 204" do
       expect(response).to have_http_status(204)

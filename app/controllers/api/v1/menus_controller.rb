@@ -1,14 +1,14 @@
 class Api::V1::MenusController < ApplicationController
-  before_action :set_restaurant
+  before_action :set_restaurant, only: [ :index, :create ]
   before_action :set_menu, only: [ :show, :update, :destroy ]
 
   def index
     @menus = @restaurant.menus.includes(menu_entries: :menu_item)
-    render json: @menus, include: {menu_entries: { include: :menu_item } }
+    render json: @menus, include: { menu_entries: { include: :menu_item } }
   end
 
   def show
-    render json: @menu, include: {menu_entries: { include: :menu_item } }
+    render json: @menu, include: { menu_entries: { include: :menu_item } }
   end
 
   def create
@@ -39,7 +39,7 @@ class Api::V1::MenusController < ApplicationController
   end
 
   def set_menu
-    @menu = @restaurant.menus.find(params[:id])
+    @menu = Menu.find(params[:id])
   end
 
   def menu_params
