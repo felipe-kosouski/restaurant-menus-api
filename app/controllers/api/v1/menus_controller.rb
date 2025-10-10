@@ -3,12 +3,12 @@ class Api::V1::MenusController < ApplicationController
   before_action :set_menu, only: [ :show, :update, :destroy ]
 
   def index
-    @menus = @restaurant.menus
-    render json: @menus, include: :menu_items
+    @menus = @restaurant.menus.includes(menu_entries: :menu_item)
+    render json: @menus, include: {menu_entries: { include: :menu_item } }
   end
 
   def show
-    render json: @menu, include: :menu_items
+    render json: @menu, include: {menu_entries: { include: :menu_item } }
   end
 
   def create

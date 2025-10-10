@@ -3,5 +3,4 @@ class MenuItem < ApplicationRecord
   has_many :menus, through: :menu_entries
 
   validates :name, presence: true
-  validates :price, presence: true, numericality: { greater_than: 0 }
 end

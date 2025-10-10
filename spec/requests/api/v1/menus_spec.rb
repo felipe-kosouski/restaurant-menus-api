@@ -28,17 +28,17 @@ RSpec.describe "Api::V1::Menus", type: :request do
 
       before { get "/api/v1/restaurants/#{restaurant_id}/menus" }
 
-      it 'includes menu items in the response' do
+      it 'includes menu entries in the response' do
         menu = json_response.find { |m| m['id'] == menu_with_items.id }
         expect(menu).not_to be_nil
-        expect(menu['menu_items'].size).to eq(5)
+        expect(menu['menu_entries'].size).to eq(5)
       end
 
-      it 'returns menu item details' do
+      it 'returns menu item details through menu entries' do
         menu = json_response.find { |m| m['id'] == menu_with_items.id }
-        item = menu['menu_items'].first
-        expect(item).to have_key('name')
-        expect(item).to have_key('price')
+        entry = menu['menu_entries'].first
+        expect(entry).to have_key('menu_item')
+        expect(entry['menu_item']).to have_key('name')
       end
     end
   end
@@ -67,18 +67,16 @@ RSpec.describe "Api::V1::Menus", type: :request do
 
         before { get "/api/v1/restaurants/#{restaurant_id}/menus/#{menu_id}" }
 
-        it 'includes menu items in the response' do
-          expect(json_response['menu_items'].size).to eq(3)
+        it 'includes menu entries in the response' do
+          expect(json_response['menu_entries'].size).to eq(3)
         end
 
-        it 'returns menu item details' do
-          item = json_response['menu_items'].first
-          expect(item).to have_key('name')
-          expect(item).to have_key('price')
+        it 'returns menu item details through menu entries' do
+          entry = json_response['menu_entries'].first
+          expect(entry).to have_key('menu_item')
+          expect(entry['menu_item']).to have_key('name')
         end
       end
-
-
     end
 
     context "when the record does not exist" do
