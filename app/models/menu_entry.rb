@@ -9,7 +9,7 @@ class MenuEntry < ApplicationRecord
   end
 
   def price_in_dollars=(value)
-    self.price = (value.to_f * 100).round if value.present?
+    self.price = value.present? ? (value.to_f * 100).round : nil
   end
 
   def price_in_cents
