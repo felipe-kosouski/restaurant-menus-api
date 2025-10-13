@@ -4,11 +4,11 @@ class Api::V1::MenusController < ApplicationController
 
   def index
     @menus = @restaurant.menus.includes(menu_entries: :menu_item)
-    render json: @menus, include: { menu_entries: { include: :menu_item } }
+    render json: @menus, each_serializer: MenuSerializer
   end
 
   def show
-    render json: @menu, include: { menu_entries: { include: :menu_item } }
+    render json: @menu, serializer: MenuSerializer
   end
 
   def create
