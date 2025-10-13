@@ -2,7 +2,7 @@ Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
   namespace :api do
     namespace :v1 do
-      resource :import, only: [ :create ], controller: "import"
+      resources :imports, only: [ :create ], controller: "imports"
 
       resources :restaurants do
         resources :menus, shallow: true
