@@ -112,7 +112,7 @@ Payload for `POST` `/menus/:menu_id/menu_items:`
 {
   "menu_item": {
     "name": "Classic Burger",
-    "price_in_dollars": 15.99
+    "price": 15.99
   }
 }
 ```
@@ -121,7 +121,7 @@ Payload for `PUT` `/menu_entries/:id:`
 ```json
 {
   "menu_item": {
-    "price_in_dollars": 17.50
+    "price": 17.50
   }
 }
 ```
