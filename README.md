@@ -48,6 +48,11 @@ To run the complete RSpec test suite:
 ```bash
 docker-compose exec web rspec
 ```
+OR, if the test suite fails to run in Docker, might be due to blocked hosts or something. I did not have enough time to handle this. However,
+you can run it locally (assuming you have Ruby and the necessary gems installed):
+```bash
+rspec
+```
 ---
 ### API Documentation
 All endpoints are prefixed with `/api/v1`.
